@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Seu Ciclo — App Educacional</title>
+  <meta name="description" content="Aplicativo educativo sobre primeira menstruação — mobile-first, responsivo e acessível." />
+  <style>
+    /* Mobile-first styling */
+    :root{
+      --bg:#f6fbff; --card:#ffffff; --muted:#6b7280; --accent:#ec4899; --accent-2:#60a5fa; --danger:#ef4444;
+      --radius:14px; --container:900px; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#eaf6ff 0%, #f6fbff 60%);color:#0f1724}
+    a{color:inherit}
+
+    /* App shell */
+    .app{max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+    header.app-header{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#fb7185);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+    h1{font-size:16px;margin:0}
+    .subtitle{font-size:12px;color:var(--muted)}
+
+    /* Hero / ring */
+    .hero{padding:0 16px 12px}
+    .ring{background:linear-gradient(180deg,#fff,transparent);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(10,20,40,0.06)}
+    .ring-canvas{width:220px;height:220px;border-radius:50%;background:conic-gradient(#fb7185 0 25%, #60a5fa 25% 50%, #34d399 50% 75%, #f97316 75% 100%);display:flex;align-items:center;justify-content:center;position:relative}
+    .ring-center{width:76px;height:76px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+    .dots{display:flex;gap:6px}
+    .dot{width:8px;height:8px;border-radius:50%;background:rgba(15,23,36,0.08)}
+
+    /* Module list */
+    .modules{padding:12px 16px;display:flex;flex-direction:column;gap:12px}
+    .card{background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 18px rgba(10,20,40,0.04)}
+    .card h3{margin:0 0 8px;font-size:15px}
+    .card p{margin:0;color:var(--muted);font-size:13px}
+    .pill{display:inline-block;padding:6px 8px;border-radius:999px;background:rgba(99,102,241,0.08);color:#111827;font-weight:700;font-size:12px}
+
+    /* Accent alert */
+    .alert{background:#fff7f8;border-left:4px solid var(--accent);padding:12px;border-radius:12px}
+    .alert h4{margin:0 0 6px}
+    .alert ul{margin:0;padding-left:18px;color:var(--muted);font-size:13px}
+
+    /* Module detail modal-like */
+    .detail{padding:12px;display:none;flex-direction:column;gap:12px}
+    .detail.active{display:flex}
+    .detail h4{margin:0}
+    .detail p{margin:0;color:var(--muted);font-size:14px}
+    .detail .sub{font-weight:700;color:#111827}
+
+    /* Footer nav */
+    nav.bottom{position:sticky;bottom:0;background:linear-gradient(180deg,transparent,#ffffff);padding:12px 16px;display:flex;gap:8px;align-items:center}
+    .btn{flex:1;padding:10px;border-radius:12px;background:#fff;border:1px solid rgba(15,23,36,0.04);display:flex;align-items:center;justify-content:center;font-weight:700}
+
+    /* Larger screens */
+    @media(min-width:700px){
+      .app{box-shadow:0 14px 40px rgba(2,6,23,0.08);border-radius:18px;margin-top:22px}
+    }
+
+    /* Utility */
+    .muted{color:var(--muted)}
+    .small{font-size:13px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo">🩸</div>
+        <div>
+          <h1>Seu Ciclo, Seu Poder</h1>
+          <div class="subtitle">Informação segura sobre a primeira menstruação</div>
+        </div>
+      </div>
+      <div class="subtitle">Mobile-first</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="ring" aria-hidden="false">
+          <div class="ring-canvas" role="img" aria-label="Representação das fases do ciclo">
+            <div class="ring-center">Fases</div>
+          </div>
+          <div style="text-align:center">
+            <div class="small">Menstruação • Folicular • Ovulação • Lútea</div>
+            <div class="dots" style="justify-content:center;margin-top:8px">
+              <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="modules" id="modules">
+        <!-- Module 1 -->
+        <article class="card" data-module="1">
+          <h3>MÓDULO 1: O CICLO SEM MISTÉRIO</h3>
+          <p><strong>Card Principal: O que é o Ciclo?</strong><br/>O ciclo menstrual começa no primeiro dia da sua menstruação e vai até o dia anterior à próxima. Seu corpo se prepara para uma possível gravidez a cada mês. Se ela não acontece, ele 'limpa a casa' e o sangramento vem. Duração Normal: 21 a 35 dias.</p>
+          <div style="margin-top:10px" class="small">
+            <strong>Fases:</strong>
+            <div class="grid" style="margin-top:8px">
+              <div style="padding:8px;border-radius:10px;background:linear-gradient(180deg,#fff,#f8fafc)">Menstruação<br/><small class="muted">É a descamação da camada interna do seu útero (endométrio). Dica: Não é sangue 'sujo'! A duração costuma ser de 3 a 7 dias.</small></div>
+              <div style="padding:8px;border-radius:10px;background:linear-gradient(180deg,#fff,#f8fafc)">Folicular<br/><small class="muted">Seu corpo produz estrogênio e prepara um óvulo. Mais energia e foco.</small></div>
+              <div style="padding:8px;border-radius:10px;background:linear-gradient(180deg,#fff,#f8fafc)">Ovulação<br/><small class="muted">O óvulo é liberado. Muco vaginal mais elástico.</small></div>
+              <div style="padding:8px;border-radius:10px;background:linear-gradient(180deg,#fff,#f8fafc)">Lútea<br/><small class="muted">Progesterona domina; sono, inchaço e TPM são comuns.</small></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Alert card -->
+        <article class="card alert">
+          <h4>🚨 Sinais de Alerta (Quando procurar o Enfermeiro?)</h4>
+          <ul>
+            <li><strong>Fluxo Muito Forte:</strong> Precisa trocar absorvente de hora em hora por mais de 4 horas seguidas.</li>
+            <li><strong>Dor Incapacitante:</strong> Cólica que não passa com remédio ou te impede de realizar atividades.</li>
+            <li><strong>Ciclos Extremos:</strong> Ciclo com menos de 21 dias ou mais de 35 dias, de forma persistente.</li>
+          </ul>
+        </article>
+
+        <!-- Module 2 -->
+        <article class="card" data-module="2">
+          <h3>MÓDULO 2: BEM-ESTAR E EMOÇÕES</h3>
+          <p><strong>Cólicas: O Que Alivia?</strong></p>
+          <div class="small" style="margin-top:6px">
+            <div>🔥 <strong>Calor:</strong> Bolsa de água quente na barriga/costas.</div>
+            <div>💊 <strong>Remédio:</strong> Tome analgésico no início do incômodo. Consulte o enfermeiro.</div>
+            <div>🧘‍♀️ <strong>Movimento:</strong> Alongamentos suaves e caminhadas leves ajudam.</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <strong>TPM vs. TDPM</strong>
+            <p class="small">Sentir alterações antes da menstruação é normal. Se emoções atrapalham sua vida, pode ser TDPM — procure enfermeiro ou psicólogo.</p>
+          </div>
+
+          <div style="margin-top:10px">
+            <strong>Nutrição e Seu Humor</strong>
+            <ul class="small" style="padding-left:18px;margin:8px 0 0">
+              <li>Beba água para reduzir inchaço.</li>
+              <li>Coma alimentos ricos em ferro durante o fluxo.</li>
+              <li>Reduza o sal para diminuir retenção de líquidos.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Module 3 -->
+        <article class="card" data-module="3">
+          <h3>MÓDULO 3: CUIDADOS PRÁTICOS E HIGIENE</h3>
+          <div class="small" style="margin-top:6px">
+            <strong>Higiene Íntima Correta</strong>
+            <p>Como lavar: Sempre de frente para trás. Use água e sabão neutro na parte externa. Nunca lave o canal vaginal por dentro.</p>
+            <strong>Frequência de Troca</strong>
+            <p>Regra de Ouro: Trocar absorvente externo a cada 3 a 4 horas, mesmo com pouco fluxo.</p>
+            <strong>EcoAbsorvente</strong>
+            <p>Vantagens: Sustentável e econômico. Atenção: lavar corretamente, secar ao sol e guardar arejado.</p>
+            <strong>Descarte Consciente</strong>
+            <p>Nunca jogue absorventes no vaso. Embrulhe e descarte no lixo comum.</p>
+          </div>
+        </article>
+
+        <!-- Module 4 -->
+        <article class="card" data-module="4">
+          <h3>MÓDULO 4: SEXUALIDADE E PREVENÇÃO</h3>
+          <div class="small" style="margin-top:6px">
+            <strong>O Ciclo Não é Contraceptivo!</strong>
+            <p>Mito: Usar o ciclo como método contraceptivo é inseguro, especialmente em adolescentes. Procure métodos consistentes.</p>
+            <strong>Prevenção de ISTs/Aids</strong>
+            <p>A camisinha é o único método que previne ISTs e ajuda a evitar gravidez. Consiga grátis na enfermaria ou UBS.</p>
+            <strong>Métodos Contraceptivos</strong>
+            <p>Se considerar um método (pílula, injetável, implante), consulte o enfermeiro para orientação e encaminhamento.</p>
+          </div>
+        </article>
+
+        <!-- Module 5 -->
+        <article class="card" data-module="5">
+          <h3>MÓDULO 5: ONDE BUSCAR AJUDA (Acesso Fácil)</h3>
+          <div class="small" style="margin-top:6px">
+            <p><strong>Seu Enfermeiro(a) Escolar:</strong> Primeiro ponto de apoio para dúvidas sobre ciclo, cólicas e contracepção.</p>
+            <p><strong>Posto de Saúde / UBS:</strong> Atendimento gratuito, camisinhas, testes rápidos e pílula do dia seguinte.</p>
+            <p><strong>Psicólogo(a):</strong> Suporte emocional para TDPM, ansiedade e questões de sexualidade.</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Detail area (used for expanded reading) -->
+      <section id="detail" class="detail" aria-live="polite"></section>
+
+    </main>
+
+    <nav class="bottom">
+      <button class="btn" id="btnHome">Início</button>
+      <button class="btn" id="btnCalendar">Calendário</button>
+      <button class="btn" id="btnHelp">Ajuda</button>
+    </nav>
+
+  </div>
+
+  <script>
+    // Basic interactivity: open module detail when clicking cards
+    document.querySelectorAll('[data-module]').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        const id = card.getAttribute('data-module');
+        const detail = document.getElementById('detail');
+        detail.innerHTML = ''; detail.classList.remove('active');
+        // Clone content
+        const clone = card.cloneNode(true);
+        clone.style.boxShadow = 'none'; clone.style.margin = '0 -16px';
+        const close = document.createElement('button');
+        close.textContent = 'Fechar'; close.style.padding='8px 12px'; close.style.borderRadius='10px'; close.style.marginTop='8px';
+        close.addEventListener('click', ()=>{detail.classList.remove('active');detail.innerHTML=''; window.scrollTo({top:0,behavior:'smooth'})});
+        detail.appendChild(clone); detail.appendChild(close); detail.classList.add('active');
+        // Scroll detail into view
+        detail.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    });
+
+    // Simple nav actions
+    document.getElementById('btnHome').addEventListener('click', ()=>window.scrollTo({top:0,behavior:'smooth'}));
+    document.getElementById('btnHelp').addEventListener('click', ()=>{alert('Procure a enfermaria escolar, UBS ou serviço de saúde local.');});
+    document.getElementById('btnCalendar').addEventListener('click', ()=>alert('Funcionalidade de calendário pode ser adicionada conforme necessidade.'));
+
+  </script>
+</body>
+</html>
